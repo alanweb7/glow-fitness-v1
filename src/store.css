@@ -1,0 +1,592 @@
+/* =============================================================================
+   store.css — Restilização visual do SITE PÚBLICO Glow Fitness
+   -----------------------------------------------------------------------------
+   ESCOPO: todas as regras estão sob `.store-root`, classe aplicada apenas no
+   StoreLayout (rotas públicas) em App.tsx. O painel /admin NÃO é afetado.
+
+   REGRAS RESPEITADAS:
+   - Nenhuma cor nova: apenas variações de tom/transparência/gradiente das
+     cores já existentes (#C18282, #a96e6e/#A86A6A, #EAD3D0, #FAF0EE, #F5EBE8,
+     #fcfce6, #fce8f9, #1A1A1A, #121212, #FDFCFB).
+   - Nenhuma estrutura, texto, imagem, link, id ou classe removida — apenas
+     refinamento visual por CSS.
+   - Transições entre 0.2s e 0.4s, animações leves (fade/slide) e suporte a
+     prefers-reduced-motion.
+   - Ajustes responsivos para 360px, 390px, 768px, 1024px e desktop, sem
+     rolagem horizontal.
+   ========================================================================== */
+
+/* -----------------------------------------------------------------------------
+   1. BASE / ACESSIBILIDADE
+   -------------------------------------------------------------------------- */
+.store-root {
+  overflow-x: clip; /* evita rolagem horizontal sem quebrar o header sticky */
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(193, 130, 130, 0.25);
+}
+
+/* Anel de foco visível (teclado) com a cor da marca */
+.store-root :focus-visible {
+  outline: 2px solid #c18282;
+  outline-offset: 3px;
+}
+
+/* Tipografia: títulos equilibrados (quebra de linha mais harmônica) */
+.store-root h1,
+.store-root h2,
+.store-root h3 {
+  text-wrap: balance;
+}
+
+/* Títulos serifados com tracking natural levemente mais apertado */
+.store-root [class*="font-serif"]:not([class*="tracking"]) {
+  letter-spacing: -0.01em;
+}
+
+/* Transições padrão dos elementos interativos (0.25s–0.3s) */
+.store-root button {
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.25s ease;
+}
+
+.store-root a {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    opacity 0.25s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Imagens com easing consistente nos hovers de zoom */
+.store-root img {
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease;
+}
+
+/* -----------------------------------------------------------------------------
+   2. ANIMAÇÕES (entrada de páginas, modais e hero)
+   -------------------------------------------------------------------------- */
+@keyframes glowFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glowFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glowZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glowSlideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes glowFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* Conteúdo das páginas públicas entra com fade suave ao trocar de rota */
+.store-root main > div:not([class*="min-h-[500px]"]),
+.store-root main > section {
+  animation: glowFadeUp 0.5s ease both;
+}
+
+/* Hero: bloco de conteúdo com fade/slide levemente atrasado */
+.store-root [class*="min-h-[500px]"] > div[class*="max-w-7xl"] {
+  animation: glowFadeUp 0.6s ease 0.15s both;
+}
+
+/* Imagem do hero com fade de entrada (sem transform, para não duplicar) */
+.store-root [class*="min-h-[500px]"] img {
+  animation: glowFade 1.1s ease both;
+}
+
+/* Backdrops de modais/drawer com fade */
+.store-root [class*="backdrop-blur"] {
+  animation: glowFade 0.3s ease both;
+}
+
+/* Painéis dos modais com zoom de entrada */
+.store-root [class*="shadow-2xl"]:not([class*="max-w-md"]) {
+  animation: glowZoomIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Drawer do carrinho desliza da direita */
+.store-root div[class*="max-w-md"][class*="shadow-2xl"] {
+  animation: glowSlideInRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Menu mobile do header abre com fade para baixo */
+.store-root header > div[class*="bg-[#121212]"] {
+  animation: glowFadeDown 0.3s ease both;
+}
+
+/* Sino do carrinho: pulso suave em vez de bounce agressivo */
+.store-root [class*="animate-bounce"] {
+  animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+/* -----------------------------------------------------------------------------
+   3. BARRA DE ANÚNCIO SUPERIOR
+   -------------------------------------------------------------------------- */
+.store-root [class*="border-b border-[#EAD3D0]"] {
+  background-image: linear-gradient(90deg, #faf0ee 0%, #f5ebe8 50%, #faf0ee 100%);
+}
+
+/* -----------------------------------------------------------------------------
+   4. HEADER
+   -------------------------------------------------------------------------- */
+/* `.shadow-md` no JSX é neutralizado aqui com especificidade maior para que
+   o header tenha sua própria sombra/sutil gradiente */
+.store-root header[class~="shadow-md"] {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 55%);
+  box-shadow:
+    0 12px 30px -22px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(234, 211, 208, 0.14);
+}
+
+/* Itens do header nunca quebram linha (evita "SOBRE NÓS" em 2 linhas) */
+.store-root header nav a,
+.store-root header button,
+.store-root header > div a {
+  white-space: nowrap;
+}
+
+/* Links de navegação com sublinhado que cresce no hover/ativo */
+.store-root header nav a {
+  position: relative;
+}
+
+.store-root header nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #c18282;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.store-root header nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.store-root header nav a[class~="text-[#C18282]"]::after {
+  transform: scaleX(1);
+}
+
+/* Botões de ícone do header: alvos maiores e hover circular */
+.store-root header button[class*="p-2"] {
+  border-radius: 999px;
+}
+
+.store-root header button[class*="p-2"]:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* -----------------------------------------------------------------------------
+   5. BOTÕES (CTAs primários, escuros e contorno)
+   -------------------------------------------------------------------------- */
+.store-root button[class*="bg-[#C18282]"],
+.store-root button[class*="bg-[#1A1A1A]"],
+.store-root button[class*="bg-[#F5EBE8]"],
+.store-root button[class*="hover:bg-[#1A1A1A]"] {
+  border-radius: 999px;
+  box-shadow: 0 10px 24px -14px rgba(193, 130, 130, 0.85);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.1));
+}
+
+.store-root button[class*="bg-[#C18282]"]:hover,
+.store-root button[class*="bg-[#1A1A1A]"]:hover,
+.store-root button[class*="bg-[#F5EBE8]"]:hover,
+.store-root button[class*="hover:bg-[#1A1A1A]"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -14px rgba(193, 130, 130, 0.8);
+}
+
+.store-root button[class*="bg-[#C18282]"]:active,
+.store-root button[class*="bg-[#1A1A1A]"]:active,
+.store-root button[class*="bg-[#F5EBE8]"]:active {
+  transform: translateY(0);
+}
+
+/* -----------------------------------------------------------------------------
+   6. CARDS DE PRODUTO (Destaque + Catálogo)
+   -------------------------------------------------------------------------- */
+.store-root [class*="rounded-none"] {
+  border-radius: 18px;
+  border-color: rgba(26, 26, 26, 0.08);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.store-root [class*="rounded-none"]:hover {
+  transform: translateY(-6px);
+  border-color: rgba(193, 130, 130, 0.35);
+  box-shadow:
+    0 24px 48px -24px rgba(26, 26, 26, 0.4),
+    0 8px 20px -14px rgba(193, 130, 130, 0.35);
+}
+
+/* Ações rápidas (favoritar / ver detalhes): micro escala no hover */
+.store-root [class*="rounded-full"][class*="shadow-md"] {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.store-root [class*="rounded-full"][class*="shadow-md"]:hover {
+  transform: scale(1.08);
+}
+
+.store-root [class*="rounded-full"][class*="shadow-md"]:active {
+  transform: scale(0.96);
+}
+
+/* -----------------------------------------------------------------------------
+   7. CATEGORIAS (círculos)
+   -------------------------------------------------------------------------- */
+.store-root [class*="group cursor-pointer"] > div[class*="rounded-full"] {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.store-root [class*="group cursor-pointer"]:hover > div[class*="rounded-full"] {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 30px -18px rgba(193, 130, 130, 0.9);
+}
+
+/* -----------------------------------------------------------------------------
+   8. SEÇÕES / TÍTULOS
+   -------------------------------------------------------------------------- */
+/* Linha decorativa sob títulos centralizados das seções */
+.store-root h2[class*="text-center"]::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background-image: linear-gradient(90deg, transparent, #c18282, transparent);
+}
+
+/* Moldura de foto da seção "Sobre" com cantos suaves e sombra profunda */
+.store-root [class*="aspect-[4/5]"] {
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -35px rgba(26, 26, 26, 0.45);
+}
+
+/* -----------------------------------------------------------------------------
+   9. PAINÉIS, CARTÕES E MODAIS (raios e sombras mais suaves)
+   -------------------------------------------------------------------------- */
+.store-root [class~="rounded"] {
+  border-radius: 12px;
+}
+
+.store-root [class~="rounded-sm"] {
+  border-radius: 14px;
+}
+
+.store-root [class~="rounded-sm"]:not(button):not([class*="shadow"]) {
+  box-shadow: 0 2px 12px -7px rgba(26, 26, 26, 0.3);
+}
+
+/* Sombra dos modais/drawer mais profunda e difusa */
+.store-root [class~="shadow-2xl"] {
+  box-shadow:
+    0 40px 80px -40px rgba(26, 26, 26, 0.55),
+    0 0 0 1px rgba(26, 26, 26, 0.03);
+}
+
+/* Elevação discreta para cartões com sombra simples */
+.store-root [class~="shadow-sm"] {
+  box-shadow: 0 4px 18px -11px rgba(26, 26, 26, 0.4);
+}
+
+.store-root [class~="shadow-md"] {
+  box-shadow: 0 10px 26px -16px rgba(26, 26, 26, 0.45);
+}
+
+.store-root [class~="shadow-lg"] {
+  box-shadow: 0 18px 34px -18px rgba(169, 110, 110, 0.7);
+}
+
+.store-root [class~="shadow-xs"] {
+  border-radius: 14px;
+  box-shadow: 0 6px 24px -18px rgba(26, 26, 26, 0.5);
+}
+
+/* Cards do blog sobem suavemente no hover */
+.store-root div[class*="shadow-xs"]:has([class*="aspect-[16/10]"]) {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
+}
+
+.store-root div[class*="shadow-xs"]:has([class*="aspect-[16/10]"]):hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 46px -26px rgba(26, 26, 26, 0.45);
+}
+
+/* Badges (Novo / Oferta) em formato de pílula */
+.store-root span[class*="text-[10px]"][class*="tracking-wider"] {
+  border-radius: 999px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* -----------------------------------------------------------------------------
+   10. FORMULÁRIOS (inputs, selects, textarea)
+   -------------------------------------------------------------------------- */
+.store-root input:not([type="checkbox"]):not([type="radio"]),
+.store-root select,
+.store-root textarea {
+  border-radius: 10px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.store-root input:not([type="checkbox"]):not([type="radio"]):focus,
+.store-root select:focus,
+.store-root textarea:focus {
+  border-color: #c18282;
+  box-shadow: 0 0 0 3px rgba(193, 130, 130, 0.18);
+  outline: none;
+}
+
+.store-root input::placeholder,
+.store-root textarea::placeholder {
+  color: #a8a29e;
+}
+
+/* -----------------------------------------------------------------------------
+   11. RODAPÉ (footer)
+   -------------------------------------------------------------------------- */
+.store-root footer {
+  background-image: linear-gradient(180deg, #171717 0%, #121212 60%);
+}
+
+/* Linha de destaque sob os títulos do rodapé */
+.store-root footer h4 {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.store-root footer h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #c18282;
+}
+
+/* Links das listas deslizam levemente no hover */
+.store-root footer li a {
+  display: inline-block;
+}
+
+.store-root footer li a:hover {
+  transform: translateX(4px);
+}
+
+/* Ícones sociais sobem no hover */
+.store-root footer a[class*="rounded-full"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px -12px rgba(193, 130, 130, 0.9);
+}
+
+/* -----------------------------------------------------------------------------
+   12. RESPONSIVO — 1024px
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .store-root section[class*="py-16 sm:py-24"] {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .store-root footer {
+    padding-top: 3rem;
+  }
+
+  /* Navegação do header mais compacta para não apertar em ~768–1024px */
+  .store-root header nav[class*="space-x-8"] > * + * {
+    margin-left: 1.25rem;
+  }
+
+  .store-root header nav {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .store-root header [class*="h-20"] {
+    gap: 0.75rem;
+  }
+
+  .store-root header [class*="space-x-5"] > * + * {
+    margin-left: 0.6rem;
+  }
+
+  .store-root header a img {
+    max-height: 40px;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   13. RESPONSIVO — 768px (tablet / breakpoint do menu)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .store-root [class*="min-h-[500px]"] {
+    min-height: 480px;
+  }
+
+  .store-root footer {
+    padding-top: 2.75rem;
+    padding-bottom: 1.75rem;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   14. RESPONSIVO — 390px (iPhone 12/13/14 e similares)
+   -------------------------------------------------------------------------- */
+@media (max-width: 390px) {
+  /* Header mais enxuto para caber tudo sem overflow */
+  .store-root header [class*="h-20"] {
+    height: 4rem;
+  }
+
+  .store-root header [class*="text-3xl sm:text-4xl"] {
+    font-size: 1.4rem;
+  }
+
+  .store-root header [class*="tracking-[0.3em]"] {
+    letter-spacing: 0.16em;
+  }
+
+  .store-root header [class*="space-x-3 sm:space-x-5"] > * + * {
+    margin-left: 0.25rem;
+  }
+
+  .store-root header [class*="p-2"] {
+    padding: 0.4rem;
+  }
+
+  /* Seções com respiro vertical menor */
+  .store-root section[class*="py-14 sm:py-20"],
+  .store-root section[class*="py-12 sm:py-16"],
+  .store-root section[class*="py-16 sm:py-24"] {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  /* Grades de produtos com gap mais compacto */
+  .store-root [class*="lg:grid-cols-4"] {
+    gap: 1rem;
+  }
+
+  /* Informação do card de produto com padding menor */
+  .store-root [class*="p-5 text-center"] {
+    padding: 1rem;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   15. RESPONSIVO — 360px (telas mínimas)
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+  .store-root main h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .store-root [class*="min-h-[500px]"] {
+    min-height: 440px;
+  }
+
+  /* Barra de anúncio um pouco menor para acomodar o texto */
+  .store-root [class*="border-b border-[#EAD3D0]"] {
+    font-size: 11px;
+  }
+
+  .store-root [class*="lg:grid-cols-4"] {
+    gap: 0.875rem;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+   16. ACESSIBILIDADE — movimento reduzido
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .store-root *,
+  .store-root *::before,
+  .store-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

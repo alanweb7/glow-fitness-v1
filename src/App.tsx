@@ -22,11 +22,13 @@ import { AiStylistModal } from './components/AiStylistModal';
 import { LoginView } from './components/LoginView';
 import { PageView } from './components/PageView';
 import { Loader2 } from 'lucide-react';
+// CSS visual exclusivo do site público (escopado em .store-root — não afeta /admin)
+import './store.css';
 
 // Store Layout (public pages)
 const StoreLayout: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[var(--color-bg,#FDFCFB)] text-[var(--color-text,#1A1A1A)] selection:bg-[#C18282] selection:text-white font-sans antialiased">
+    <div className="store-root min-h-screen flex flex-col justify-between bg-[var(--color-bg,#FDFCFB)] text-[var(--color-text,#1A1A1A)] selection:bg-[#C18282] selection:text-white font-sans antialiased">
       <div>
         <TopAnnouncementBar />
         <Header />
