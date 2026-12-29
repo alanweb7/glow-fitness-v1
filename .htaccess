@@ -1,0 +1,18 @@
+# Rewrite para SPA (Single Page Application) - React Router
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Se o arquivo ou diretório existir, sirva ele diretamente
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Para todas as outras rotas, redirecione para o index.html
+RewriteRule ^ index.html [L]
+</IfModule>
+
+# Fallback adicional para servidores que não usam mod_rewrite
+<IfModule mod_alias.c>
+FallbackResource /index.html
+</IfModule>
